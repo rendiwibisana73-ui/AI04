@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sistem Pakar Diagnosa Penyakit Perokok — Backward Chaining (based on jurnal)</title>
+    <meta name="description" content="Expert System (Backward Chaining) — Diagnosa penyakit akibat rokok. Basis: CSRID Journal (Subagio et al., 2025)." />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" role="main">
+        <header>
+            <div class="logo">KSR</div>
+            <div>
+                <h1>Sistem Pakar — Diagnosa Penyakit Perokok</h1>
+                <p class="lead">Metode: <strong>Backward Chaining</strong> — Basis: CSRID Journal (Subagio et al., 2025).</p>
+            </div>
+        </header>
+
+        <!-- LEFT: symptoms -->
+        <aside class="card" aria-labelledby="symp-title">
+            <h3 id="symp-title" style="margin:0 0 8px 0">Daftar Gejala (pilih yg dirasakan)</h3>
+            <div class="small" style="margin-bottom:8px">Centang satu atau lebih gejala lalu tekan <strong>Diagnosa</strong>.</div>
+            <div class="symptom-list" id="symptomList" aria-live="polite" tabindex="0"></div>
+
+            <div class="controls">
+                <button id="diagnoseBtn" class="btn">Diagnosa</button>
+                <button id="clearBtn" class="btn secondary">Bersihkan</button>
+                <div style="margin-left:auto" class="small">Rules: 5</div>
+            </div>
+        </aside>
+
+        <!-- RIGHT: results -->
+        <section class="card" aria-labelledby="result-title">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+                <div style="flex:1">
+                    <h3 id="result-title" style="margin:0">Proses & Hasil</h3>
+                    <div class="small">Menelusuri setiap hipotesis penyakit lalu memeriksa fakta (gejala) — sesuai tabel aturan jurnal.</div>
+                </div>
+                <div style="width:220px">
+                    <div style="background:#f8fbff;padding:10px;border-radius:10px;border:1px solid rgba(43,108,176,0.06)">
+                        <div class="small">Diagnosa Terdeteksi</div>
+                        <div id="diagnosisSummary" style="font-weight:800;margin-top:6px">-</div>
+                        <div id="confSummary" class="small" style="margin-top:6px">Confidence: -</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="margin:10px 0 8px 0">Langkah Penalaran (Backward Chaining)</h4>
+            <div class="steps" id="steps"></div>
+
+            <div id="finalBox" class="conclusion warn">Belum melakukan diagnosa. Pilih gejala lalu klik <strong>Diagnosa</strong>.</div>
+
+            <div style="margin-top:12px" id="recommendations"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
